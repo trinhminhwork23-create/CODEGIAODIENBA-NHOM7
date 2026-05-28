@@ -1,0 +1,426 @@
+/* ============================================================
+   AUTO 99 — DESIGN SYSTEM
+   Core tokens, reset, layout
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ---- CSS Custom Properties ---- */
+:root {
+  /* Brand (Premium Luxury Espresso Brown-Gray / Nâu Xám Sang) */
+  --navy:         #3D3028; /* Deep Muted Espresso Brown-Gray (Menu & Login panel) */
+  --navy-dark:    #241D19; /* Rich Dark Espresso */
+  --navy-light:   #56443A; /* Muted Espresso Brown-Gray */
+  --charcoal:     #334155; /* Cool Slate for secondary elements */
+  --charcoal-mid: #475569; /* Slate Gray hover */
+
+  /* Accent (Luxury Antique Champagne Gold/Bronze - muted, elegant) */
+  --gold:         #A38B66; /* Muted Antique Gold */
+  --gold-light:   #B59468; /* Light Champagne Gold */
+  --gold-pale:    #FAF8F5; /* Soft Ivory/Warm White Background */
+
+  /* Background */
+  --bg-white:     #FFFFFF;
+  --bg-surface:   #FAFAFA;
+  --bg-muted:     #F5F5F5;
+
+  /* Text */
+  --text-primary:   #1F2937;
+  --text-secondary: #4B5563;
+  --text-muted:     #9CA3AF;
+  --text-white:     #FFFFFF;
+
+  /* Borders */
+  --border:       #E5E7EB;
+  --border-dark:  #D1D5DB;
+
+  /* Status Colors (Muted & Highly Sophisticated Pastels) */
+  --status-pending-bg:    #F3F4F6; /* Muted Gray */
+  --status-pending-text:  #4B5563;
+  --status-pending-dot:   #9CA3AF;
+
+  --status-restoring-bg:  #F1F5F9; /* Muted Slate Gray (Spa) */
+  --status-restoring-text:#334155;
+  --status-restoring-dot: #64748B;
+
+  --status-available-bg:  #F0FDFA; /* Soft Light Teal (Sẵn sàng bán) */
+  --status-available-text:#0D9488;
+  --status-available-dot: #14B8A6;
+
+  --status-booking-bg:    #FFFBEB; /* Soft Sand-Beige (Giữ chỗ) */
+  --status-booking-text:  #A38B66;
+  --status-booking-dot:   #B59468;
+
+  --status-deposited-bg:  #F0FDF4; /* Soft Light Green (Đã cọc) */
+  --status-deposited-text:#15803D;
+  --status-deposited-dot: #22C55E;
+
+  --status-sold-bg:       #E5E7EB;
+  --status-sold-text:     #111827; /* Dark Gray / Black */
+  --status-sold-dot:      #374151;
+
+  /* Alert */
+  --alert-red:    #DC2626; /* Prominent Red Alert */
+  --alert-red-bg: #FEF2F2;
+  --alert-red-border: #DC2626;
+
+  /* Shadows (Subtle Depth) */
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.03);
+  --shadow-md:  0 4px 6px -1px rgba(0,0,0,0.04), 0 2px 4px -1px rgba(0,0,0,0.03);
+  --shadow-lg:  0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.03);
+  --shadow-xl:  0 20px 25px -5px rgba(0,0,0,0.05);
+
+  /* Radius */
+  --radius-sm:  4px;
+  --radius-md:  6px;
+  --radius-lg:  8px;
+  --radius-xl:  12px;
+
+  /* Spacing */
+  --sidebar-width: 248px;
+  --topbar-height: 64px;
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400; /* Regular body text */
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  line-height: 1.65; /* Increased spacing */
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  height: 100vh;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; font-size: inherit; }
+input, select, textarea { font-family: inherit; font-size: inherit; }
+
+/* ---- Screen System ---- */
+.screen { display: none; width: 100vw; height: 100vh; }
+.screen.active { display: flex; }
+
+/* ---- App Layout ---- */
+#screen-app {
+  display: none;
+  flex-direction: row;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+#screen-app.active { display: flex; }
+
+/* ---- Sidebar ---- */
+#sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  border-right: 1px solid rgba(255,255,255,0.04);
+}
+
+.sidebar-header {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-logo-icon {
+  width: 56px;
+  height: 56px;
+  background: transparent;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.sidebar-logo-icon span {
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-logo-text {
+  flex: 1;
+}
+.sidebar-logo-text strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+}
+.sidebar-logo-text small {
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+/* Sidebar Nav */
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 10px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+.sidebar-nav::-webkit-scrollbar { width: 4px; }
+.sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+.sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+.nav-section-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 12px 10px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  color: rgba(255,255,255,0.55);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 1px;
+  border: 1px solid transparent;
+}
+.nav-item:hover {
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.85);
+}
+.nav-item.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: rgba(255,255,255,0.08);
+}
+.nav-item.active .nav-icon { color: var(--gold); }
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+.nav-badge {
+  margin-left: auto;
+  background: var(--alert-red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 10px;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  padding: 12px 10px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.sidebar-coming-soon {
+  font-size: 10px;
+  color: rgba(255,255,255,0.2);
+  text-align: center;
+  padding: 6px;
+  border: 1px dashed rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.5px;
+}
+.sidebar-version {
+  font-size: 10px;
+  color: rgba(255,255,255,0.2);
+  text-align: center;
+  margin-top: 6px;
+}
+
+/* ---- Main Wrapper ---- */
+#main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* ---- Topbar ---- */
+#topbar {
+  height: var(--topbar-height);
+  min-height: var(--topbar-height);
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+  z-index: 10;
+}
+
+.topbar-title {
+  flex: 1;
+}
+.topbar-title h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.2px;
+}
+.topbar-title p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Notification Bell */
+.topbar-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 15px;
+  position: relative;
+  cursor: pointer;
+}
+.topbar-btn:hover { background: var(--bg-muted); }
+.topbar-btn .notif-dot {
+  position: absolute;
+  top: 7px; right: 7px;
+  width: 6px; height: 6px;
+  background: var(--alert-red);
+  border-radius: 50%;
+  border: 1.5px solid white;
+}
+
+/* Role Switcher */
+.role-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 10px;
+  height: 36px;
+}
+.role-switcher label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.role-switcher select {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+}
+
+/* User Avatar */
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  border: 2px solid rgba(30,58,138,0.2);
+}
+
+/* ---- Content Area ---- */
+#content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg-surface);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+#content::-webkit-scrollbar { width: 6px; }
+#content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+.page { display: none; padding: 28px; min-height: 100%; }
+.page.active { display: block; }
+
+/* ---- Page Header ---- */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+.page-header-left h1 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+.page-header-left p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* ---- Overlay ---- */
+#overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(17,24,39,0.45);
+  z-index: 100;
+  backdrop-filter: blur(2px);
+}
+#overlay.active { display: block; }

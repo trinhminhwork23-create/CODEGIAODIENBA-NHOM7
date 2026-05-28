@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AUTO 99 - Hệ thống Quản trị Tài sản và Vòng đời Xe. Phần mềm quản lý kho xe, spa, booking và đặt cọc nội bộ.">
+  <title>AUTO 99 — Quản trị Vòng đời Xe</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<!-- ================================================
+     SCREEN 1: LOGIN
+================================================ -->
+<div id="screen-login" class="screen">
+  <div class="login-left">
+    <div class="login-brand">
+      <div class="login-brand-icon" style="background:transparent; width:160px; height:auto; margin-bottom:24px;">
+        <img src="images/logo.png" alt="AUTO 99 Logo" style="width:100%; object-fit:contain;">
+      </div>
+      <h1>AUTO <span>99</span></h1>
+      <p>Hệ thống Quản trị Tài sản<br>& Vòng đời Xe</p>
+    </div>
+
+    <!-- Bottom branding -->
+    <div style="position:absolute;bottom:32px;left:60px;z-index:1;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="width:24px;height:2px;background:var(--gold);border-radius:1px;"></div>
+        <span style="font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:1.5px;text-transform:uppercase;">Quản lý Xe Cao cấp</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-form-header">
+      <div style="display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:20px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--gold);"></div>
+        <span style="font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;">HỆ THỐNG AUTO 99</span>
+        <div style="width:8px;height:8px;border-radius:50%;background:var(--gold);"></div>
+      </div>
+      <h2>Đăng nhập hệ thống</h2>
+      <p>Nhập thông tin tài khoản được cấp để tiếp tục</p>
+    </div>
+
+    <form class="login-form" id="login-form" autocomplete="off">
+      <div class="form-group">
+        <label class="form-label" for="login-user">Tên tài khoản</label>
+        <input
+          type="text"
+          id="login-user"
+          class="form-control"
+          placeholder="Nhập tên tài khoản..."
+          autocomplete="username"
+          value="admin"
+        >
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-pass">Mật khẩu</label>
+        <input
+          type="password"
+          id="login-pass"
+          class="form-control"
+          placeholder="Nhập mật khẩu..."
+          autocomplete="current-password"
+          value="auto99"
+        >
+      </div>
+
+      <p id="login-error" style="display:none;color:var(--alert-red);font-size:12.5px;margin-bottom:8px;font-weight:500;"></p>
+
+      <button type="submit" class="login-btn">Đăng nhập</button>
+    </form>
+
+    <p style="margin-top:20px;font-size:11.5px;color:var(--text-muted);text-align:center;">
+      Hệ thống Nội bộ AUTO 99 · v1.0.0
+    </p>
+  </div>
+</div>
+
+
+<!-- ================================================
+     SCREEN 2: MAIN APP
+================================================ -->
+<div id="screen-app" class="screen">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon" style="background:transparent; border-radius:0; width:56px; height:56px;">
+          <img src="images/logo.png" alt="Logo" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <div class="sidebar-logo-text">
+          <strong>AUTO 99</strong>
+          <small>Quản lý Tài sản</small>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Chính</div>
+
+      <div class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">📊</span>
+        Tổng quan
+      </div>
+
+      <div class="nav-item" data-page="vehicles">
+        <span class="nav-icon">🚗</span>
+        Danh sách xe
+      </div>
+
+      <div class="nav-section-label" style="margin-top:8px;">Nghiệp vụ</div>
+
+      <div class="nav-item" data-page="spa">
+        <span class="nav-icon">🔧</span>
+        Chi phí Spa
+      </div>
+
+      <div class="nav-item" data-page="deposit">
+        <span class="nav-icon">💰</span>
+        Quản lý Cọc
+      </div>
+
+      <div class="nav-item" data-page="audit">
+        <span class="nav-icon">📋</span>
+        Nhật ký & Báo cáo
+      </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-version">Hệ thống AUTO 99 · v1.0.0</div>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div id="main-wrapper">
+
+    <!-- TOPBAR -->
+    <header id="topbar">
+      <div class="topbar-title">
+        <h2 id="topbar-title">Tổng quan</h2>
+        <p id="topbar-sub">Dashboard - AUTO 99</p>
+      </div>
+
+      <div class="topbar-actions">
+
+        <!-- Global Search -->
+        <div class="topbar-search">
+          <span class="search-icon-top">🔍</span>
+          <input type="text" placeholder="Tìm xe, biển số, VIN..." id="global-search" onkeydown="if(event.key==='Enter'){showPage('vehicles');setTimeout(()=>{const el=document.getElementById('filter-search');if(el){el.value=this.value;applyFilters();}},50);}">
+        </div>
+
+        <!-- Notification Bell -->
+        <div class="topbar-btn-wrap">
+          <div class="topbar-btn" id="notif-btn" title="Thông báo" onclick="toggleNotif()">
+            🔔
+            <span class="notif-dot"></span>
+          </div>
+          <!-- Notification Panel -->
+          <div class="notif-panel" id="notif-panel">
+            <div class="notif-panel-header">
+              <h4>Thông báo hệ thống</h4>
+              <span class="notif-count">5</span>
+            </div>
+            <div class="notif-item" onclick="showPage('vehicles');closeAllDropdowns()">
+              <div class="notif-icon alert">⚠️</div>
+              <div class="notif-text">
+                <strong>3 xe tồn kho quá 45 ngày</strong>
+                <span>C300, Audi A6, GLC300 cần ưu tiên bán</span>
+              </div>
+            </div>
+            <div class="notif-item" onclick="openVehicle('VH002');closeAllDropdowns()">
+              <div class="notif-icon warn">⏱️</div>
+              <div class="notif-text">
+                <strong>BMW 520i — Booking sắp hết hạn</strong>
+                <span>Còn ~38 giờ · KH Nguyễn Quốc Bảo</span>
+              </div>
+            </div>
+            <div class="notif-item" onclick="openVehicle('VH011');closeAllDropdowns()">
+              <div class="notif-icon warn">⏱️</div>
+              <div class="notif-text">
+                <strong>Range Rover Evoque — Booking sắp hết hạn</strong>
+                <span>Còn ~12 giờ · KH Lê Minh Tâm</span>
+              </div>
+            </div>
+            <div class="notif-item" onclick="showPage('deposit');closeAllDropdowns()">
+              <div class="notif-icon info">💰</div>
+              <div class="notif-text">
+                <strong>Lexus ES300h — Đã nhận cọc 100tr</strong>
+                <span>Kế toán xác nhận · 23/05/2026</span>
+              </div>
+            </div>
+            <div class="notif-item" onclick="showPage('spa');closeAllDropdowns()">
+              <div class="notif-icon info">🔧</div>
+              <div class="notif-text">
+                <strong>2 xe đang trong quy trình Spa</strong>
+                <span>Honda Accord, Kia Sorento đang tân trang</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role Switcher -->
+        <div class="role-switcher">
+          <label for="role-select">Vai trò:</label>
+          <select id="role-select" onchange="switchRole(this.value)">
+            <option value="admin">Ban Giám đốc</option>
+            <option value="thumua">Bộ phận Thu mua</option>
+            <option value="kythuat">Bộ phận Kỹ thuật</option>
+            <option value="sales">Bộ phận Sales</option>
+            <option value="ketoan">Bộ phận Kế toán</option>
+          </select>
+        </div>
+
+        <!-- User Avatar + Dropdown -->
+        <div class="user-menu-wrap">
+          <div class="user-avatar" id="user-avatar" title="Tài khoản" onclick="toggleUserMenu()">AD</div>
+          <div class="user-dropdown" id="user-dropdown">
+            <div class="user-dropdown-header">
+              <div class="user-dropdown-name" id="user-dropdown-name">Nguyễn Minh Đức</div>
+              <div class="user-dropdown-email" id="user-dropdown-email">duc.nguyen@auto99.vn</div>
+              <span class="role-badge admin" id="user-dropdown-role">Giám đốc</span>
+            </div>
+            <div class="user-dropdown-body">
+              <div class="user-dropdown-item" onclick="closeAllDropdowns()">👤 Thông tin tài khoản</div>
+              <div class="user-dropdown-item" onclick="closeAllDropdowns()">⚙️ Cài đặt hệ thống</div>
+              <div class="user-dropdown-divider"></div>
+              <div class="user-dropdown-item danger" onclick="doLogout()">🚪 Đăng xuất</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- CONTENT PAGES -->
+    <main id="content">
+      <div id="page-dashboard" class="page active"></div>
+      <div id="page-vehicles"  class="page"></div>
+      <div id="page-spa"       class="page"></div>
+      <div id="page-deposit"   class="page"></div>
+      <div id="page-audit"     class="page"></div>
+    </main>
+
+  </div><!-- /main-wrapper -->
+
+  <!-- VEHICLE SLIDE-OVER PANEL -->
+  <div id="vehicle-slideover"></div>
+
+  <!-- OVERLAY (for slideover) -->
+  <div id="overlay"></div>
+
+  <!-- MODAL: TẠO / CHỈNH SỬA HỒ SƠ XE (2.1.1 & 2.1.4) -->
+  <div class="modal-overlay" id="modal-add-vehicle">
+    <div class="modal" style="width:680px;max-width:96vw;">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-vehicle-title">➕ Tạo hồ sơ xe mới</h3>
+          <p id="modal-vehicle-subtitle">Điền đầy đủ thông tin. Trạng thái mặc định: Chờ tân trang.</p>
+        </div>
+        <button class="modal-close" onclick="closeModal('modal-add-vehicle')">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Error banner -->
+        <div id="form-error-banner" class="alert-banner danger" style="display:none;margin-bottom:14px;">
+          <span class="alert-banner-icon">⚠️</span>
+          <div class="alert-banner-text" id="form-error-text">Vui lòng nhập đầy đủ thông tin</div>
+        </div>
+
+        <div class="modal-section">📋 Định danh xe</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Số khung(*)</label>
+            <input type="text" class="form-control" id="fv-vin" placeholder="17 ký tự" maxlength="17" style="font-family:monospace;letter-spacing:1px;">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Biển số xe</label>
+            <input type="text" class="form-control" id="fv-plate" placeholder="VD: 51G-123.45">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Hãng xe(*)</label>
+            <input type="text" class="form-control" id="fv-make" list="brands-list" placeholder="Chọn hoặc nhập hãng xe..." required>
+            <datalist id="brands-list">
+              <option value="Mercedes-Benz"></option>
+              <option value="BMW"></option>
+              <option value="Audi"></option>
+              <option value="Lexus"></option>
+              <option value="Toyota"></option>
+              <option value="Honda"></option>
+              <option value="Porsche"></option>
+              <option value="Land Rover"></option>
+              <option value="Volvo"></option>
+              <option value="Mazda"></option>
+              <option value="Kia"></option>
+              <option value="Hyundai"></option>
+              <option value="Ford"></option>
+              <option value="VinFast"></option>
+              <option value="Mitsubishi"></option>
+              <option value="Nissan"></option>
+              <option value="Peugeot"></option>
+              <option value="Suzuki"></option>
+              <option value="Subaru"></option>
+              <option value="Bentley"></option>
+              <option value="Rolls-Royce"></option>
+              <option value="Maserati"></option>
+              <option value="Aston Martin"></option>
+              <option value="Ferrari"></option>
+              <option value="Lamborghini"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dòng xe(*)</label>
+            <input type="text" class="form-control" id="fv-model" placeholder="VD: C300 AMG, 320i Sport Line...">
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label">Năm sản xuất(*)</label>
+            <input type="number" class="form-control" id="fv-year" placeholder="VD: 2021" min="1990" max="2026">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Màu sắc(*)</label>
+            <input type="text" class="form-control" id="fv-color" placeholder="VD: Đen Obsidian">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Số ODO thực tế(*)</label>
+            <input type="number" class="form-control" id="fv-km" placeholder="VD: 28500" min="0">
+          </div>
+        </div>
+
+        <div class="modal-section">⚖️ Pháp lý</div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label">Tình trạng pháp lý(*)</label>
+            <select class="form-control" id="fv-legal">
+              <option value="">-- Chọn --</option>
+              <option value="Hợp lệ, chính chủ">Hợp lệ, chính chủ</option>
+              <option value="Hợp lệ">Hợp lệ</option>
+              <option value="Ủy quyền">Ủy quyền</option>
+              <option value="Hợp lệ, có thể sang tên">Hợp lệ, có thể sang tên</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tình trạng phạt nguội(*)</label>
+            <select class="form-control" id="fv-penalty">
+              <option value="">-- Chọn --</option>
+              <option value="false">Không có phạt nguội</option>
+              <option value="true">Có phạt nguội</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hạn đăng kiểm(*)</label>
+            <input type="date" class="form-control" id="fv-registration">
+          </div>
+        </div>
+
+        <div class="modal-section">💰 Tài chính</div>
+        <div class="form-row">
+          <div class="form-group" style="flex:1;">
+            <label class="form-label">Giá nhập(*)</label>
+            <input type="number" class="form-control" id="fv-price" placeholder="VD: 980000000" min="0">
+          </div>
+        </div>
+
+        <div class="modal-section">📍 Quản trị</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Vị trí hiện tại</label>
+            <select class="form-control" id="fv-location">
+              <option value="">-- Chọn vị trí --</option>
+              <option>Showroom 1 - Đống Đa</option>
+              <option>Showroom 2 - Thanh Xuân</option>
+              <option>Bãi xe 1 - Hà Đông</option>
+              <option>Bãi xe 2 - Hà Đông</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ghi chú tình trạng xe</label>
+            <input type="text" class="form-control" id="fv-notes" placeholder="Mô tả tình trạng, điểm cần chú ý...">
+          </div>
+        </div>
+
+        <div class="alert-banner warning" style="margin-top:8px;">
+          <span class="alert-banner-icon">💡</span>
+          <div class="alert-banner-text">
+            <strong>Trạng thái ban đầu: Chờ tân trang</strong>
+            Sau khi lưu, xe vào hàng chờ Kỹ thuật xử lý Spa trước khi lên sàn bán.
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-add-vehicle')">Hủy bỏ</button>
+        <button class="btn btn-primary" id="btn-save-vehicle" onclick="submitVehicleForm()">Lưu hồ sơ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BOOKING -->
+  <div class="modal-overlay" id="modal-booking">
+    <div class="modal" style="width:400px;">
+      <div class="modal-header">
+        <div><h3>🔒 Khóa xe (Booking)</h3></div>
+        <button class="modal-close" onclick="closeModal('modal-booking')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Tên khách hàng *</label>
+          <input type="text" id="booking-name" class="form-control" placeholder="Nhập họ và tên khách hàng" maxlength="50">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Số điện thoại *</label>
+          <input type="text" id="booking-phone" class="form-control" placeholder="Nhập số điện thoại" maxlength="15">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ghi chú tư vấn</label>
+          <textarea id="booking-notes" class="form-control" rows="3" placeholder="Yêu cầu đặc biệt của khách hàng..." maxlength="255"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-booking')">Hủy bỏ</button>
+        <button class="btn btn-gold" onclick="submitBooking()" style="border-radius:4px;">Xác nhận khóa xe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DEPOSIT -->
+  <div class="modal-overlay" id="modal-deposit">
+    <div class="modal" style="width:500px;">
+      <div class="modal-header">
+        <div><h3>💰 Xác nhận Phiếu thu cọc</h3></div>
+        <button class="modal-close" onclick="closeModal('modal-deposit')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Khách hàng đặt cọc *</label>
+            <input type="text" id="deposit-name" class="form-control" placeholder="Họ và tên">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Số điện thoại *</label>
+            <input type="text" id="deposit-phone" class="form-control" placeholder="Số điện thoại" maxlength="15">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Sales phụ trách *</label>
+            <select id="deposit-sales" class="form-control">
+              <option value="">-- Chọn Sales --</option>
+              <option value="Chị Ngân">Chị Ngân</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ngày nhận cọc *</label>
+            <input type="date" id="deposit-date" class="form-control">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Số tiền cọc (VNĐ) *</label>
+            <input type="number" id="deposit-amount" class="form-control" placeholder="Ví dụ: 100000000" min="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phương thức thanh toán *</label>
+            <select id="deposit-method" class="form-control" onchange="document.getElementById('deposit-tx-wrapper').style.display = this.value === 'Chuyển khoản' ? 'block' : 'none'">
+              <option value="Tiền mặt">Tiền mặt</option>
+              <option value="Chuyển khoản">Chuyển khoản</option>
+              <option value="Thẻ">Thẻ</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" id="deposit-tx-wrapper" style="display:none;">
+          <label class="form-label">Mã giao dịch / Số chứng từ *</label>
+          <input type="text" id="deposit-tx" class="form-control" placeholder="Nhập mã giao dịch">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ghi chú</label>
+          <textarea id="deposit-notes" class="form-control" rows="2" maxlength="255"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-deposit')">Hủy bỏ</button>
+        <button class="btn btn-primary" onclick="submitDeposit()">Xác nhận phiếu thu cọc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM CHI PHÍ SPA -->
+  <div class="modal-overlay" id="modal-add-spa-cost">
+    <div class="modal" style="width:400px;">
+      <div class="modal-header">
+        <div><h3>🔧 Thêm chi phí Tân trang</h3></div>
+        <button class="modal-close" onclick="closeModal('modal-add-spa-cost')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Tên hạng mục *</label>
+          <input type="text" id="spa-cost-name" class="form-control" placeholder="VD: Đánh bóng sơn, Thay nhớt" maxlength="100">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Số tiền (đ) *</label>
+            <input type="number" id="spa-cost-amount" class="form-control" placeholder="VD: 5000000" min="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ngày thực hiện *</label>
+            <input type="date" id="spa-cost-date" class="form-control">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-add-spa-cost')">Hủy bỏ</button>
+        <button class="btn btn-primary" onclick="submitSpaCost()">Thêm chi phí</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SPA COMPLETE -->
+  <div class="modal-overlay" id="modal-spa">
+    <div class="modal" style="width:400px;">
+      <div class="modal-header">
+        <div><h3>✨ Hoàn tất Spa</h3></div>
+        <button class="modal-close" onclick="closeModal('modal-spa')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-banner warning">
+          <span class="alert-banner-icon">⚠️</span>
+          <div class="alert-banner-text">Hành động này sẽ chuyển trạng thái xe sang <strong>Sẵn sàng bán</strong>.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cập nhật vị trí bãi đỗ *</label>
+          <select id="spa-location" class="form-control">
+            <option value="">-- Chọn vị trí --</option>
+            <option>Showroom 1 - Đống Đa</option>
+            <option>Showroom 2 - Thanh Xuân</option>
+            <option>Bãi xe 1 - Hà Đông</option>
+            <option>Bãi xe 2 - Hà Đông</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-spa')">Hủy bỏ</button>
+        <button class="btn btn-primary" onclick="submitSpa()">Xác nhận hoàn tất</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: FORCE UNLOCK -->
+  <div class="modal-overlay" id="modal-unlock">
+    <div class="modal" style="width:400px;">
+      <div class="modal-header">
+        <div><h3>🔓 Mở khóa cưỡng chế</h3></div>
+        <button class="modal-close" onclick="closeModal('modal-unlock')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-banner danger" style="margin-bottom:0;">
+          <span class="alert-banner-icon">⚠️</span>
+          <div class="alert-banner-text">Bạn có chắc chắn mở khóa cưỡng chế để giải phóng xe này không? Hành động này sẽ xóa dữ liệu giữ chỗ hiện tại.</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-unlock')">Hủy</button>
+        <button class="btn btn-danger" onclick="submitUnlock()">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LUÂN CHUYỂN VỊ TRÍ XE (4.1.1) -->
+  <div class="modal-overlay" id="modal-transfer-location">
+    <div class="modal" style="width:480px;">
+      <div class="modal-header">
+        <div><h3>📍 Luân chuyển vị trí xe</h3></div>
+        <button class="modal-close" onclick="closeModal('modal-transfer-location')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Xe cần luân chuyển</label>
+          <input type="text" class="form-control" id="tf-vehicle-name" disabled style="background:var(--bg-muted);">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Vị trí hiện tại</label>
+          <input type="text" class="form-control" id="tf-current-location" disabled style="background:var(--bg-muted);">
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Vị trí mới(*)</label>
+          <select class="form-control" id="tf-new-location">
+            <option value="">-- Chọn vị trí mới --</option>
+            <option>Showroom 1 - Đống Đa</option>
+            <option>Showroom 2 - Thanh Xuân</option>
+            <option>Bãi xe 1 - Hà Đông</option>
+            <option>Bãi xe 2 - Hà Đông</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Lý do luân chuyển</label>
+          <textarea class="form-control" id="tf-reason" placeholder="Nhập lý do luân chuyển..." style="height:80px;resize:none;font-family:inherit;padding:8px;font-size:13px;"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-transfer-location')">Hủy</button>
+        <button class="btn btn-primary" onclick="submitTransferLocation()">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VÔ HIỆU HÓA XE (2.1.5) -->
+  <div class="modal-overlay" id="modal-disable-vehicle">
+    <div class="modal" style="width:420px;">
+      <div class="modal-header">
+        <div><h3>🚫 Vô hiệu hóa hồ sơ xe</h3></div>
+        <button class="modal-close" onclick="closeModal('modal-disable-vehicle')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-banner danger">
+          <span class="alert-banner-icon">⚠️</span>
+          <div class="alert-banner-text">
+            <strong>Bạn có chắc chắn muốn vô hiệu hóa hồ sơ xe <span id="disable-vehicle-name"></span>?</strong>
+            Hồ sơ sẽ bị ẩn khỏi danh sách. Thao tác này có thể hoàn tác bởi Admin.
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-disable-vehicle')">Hủy</button>
+        <button class="btn btn-danger" onclick="submitDisableVehicle()">Xác nhận vô hiệu hóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: UPLOAD TỆP ĐÍNH KÈM (2.1.2) -->
+  <div class="modal-overlay" id="modal-upload-file">
+    <div class="modal" style="width:480px;">
+      <div class="modal-header">
+        <div><h3>📎 Tải lên tệp đính kèm</h3></div>
+        <button class="modal-close" onclick="closeModal('modal-upload-file')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="upload-error" class="alert-banner danger" style="display:none;margin-bottom:12px;">
+          <span class="alert-banner-icon">⚠️</span>
+          <div class="alert-banner-text" id="upload-error-text"></div>
+        </div>
+        <!-- Drop zone -->
+        <div id="upload-dropzone" style="border:2px dashed var(--border-dark);border-radius:8px;padding:32px;text-align:center;cursor:pointer;background:var(--bg-surface);" onclick="document.getElementById('file-input').click()">
+          <div style="font-size:36px;margin-bottom:8px;">📄</div>
+          <div style="font-weight:600;color:var(--text-primary);margin-bottom:4px;">Bấm để chọn tệp</div>
+          <div style="font-size:12px;color:var(--text-muted);">Định dạng cho phép: JPG, PNG, PDF · Tối đa 5MB</div>
+          <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.pdf" style="display:none;" onchange="handleFileSelect(this)">
+        </div>
+        <!-- Preview -->
+        <div id="file-preview" style="display:none;margin-top:14px;">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-muted);border-radius:6px;border:1px solid var(--border);">
+            <div id="file-preview-icon" style="font-size:28px;">📄</div>
+            <div style="flex:1;">
+              <div id="file-preview-name" style="font-weight:600;font-size:13px;color:var(--text-primary);"></div>
+              <div id="file-preview-size" style="font-size:11.5px;color:var(--text-muted);margin-top:2px;"></div>
+            </div>
+            <button onclick="clearFileSelect()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px;">✕</button>
+          </div>
+          <img id="file-preview-img" src="" alt="" style="display:none;max-height:160px;border-radius:6px;margin-top:10px;object-fit:cover;width:100%;">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-upload-file')">Hủy bỏ</button>
+        <button class="btn btn-primary" id="btn-save-upload" onclick="submitFileUpload()" disabled style="opacity:0.4;cursor:not-allowed;">Lưu tệp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: XÁC NHẬN XÓA TỆP (2.1.3) -->
+  <div class="modal-overlay" id="modal-delete-file">
+    <div class="modal" style="width:400px;">
+      <div class="modal-header">
+        <div><h3>🗑 Xóa tệp đính kèm</h3></div>
+        <button class="modal-close" onclick="closeModal('modal-delete-file')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-banner danger" style="margin-bottom:0;">
+          <span class="alert-banner-icon">⚠️</span>
+          <div class="alert-banner-text">Bạn có chắc chắn muốn xóa tệp <strong id="delete-file-name"></strong>? Hành động này không thể hoàn tác.</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('modal-delete-file')">Hủy</button>
+        <button class="btn btn-danger" onclick="submitDeleteFile()">Xác nhận xóa</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /screen-app -->
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
